@@ -8,6 +8,12 @@ Take one thick slice of sourdough and toast it until the edges turn golden and c
 
 const outDir = "/output";
 mkdirSync(outDir, { recursive: true });
+// The gate requires 1-600 characters: fail loudly instead of writing an
+// entry the scorer would refuse.
+const length = [...RECIPE].length;
+if (length < 1 || length > 600) {
+  throw new Error(`recipe is ${length} characters, outside the 1-600 gate`);
+}
 // Empty the output directory's contents, never the directory itself
 // (the grader bind-mounts /output).
 for (const name of readdirSync(outDir)) {
